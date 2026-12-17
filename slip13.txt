@@ -1,0 +1,73 @@
+Q.1
+
+class Volt { 
+private int volts; 
+Volt(int volts) { 
+this.volts = volts; 
+} 
+int getVolts() { 
+return volts; 
+} 
+} 
+class Socket { 
+public Volt getVolt() { 
+return new Volt(120); 
+} 
+} 
+class SocketAdapter extends Socket { 
+public Volt get3Volt() { 
+return new Volt(3); 
+} 
+public Volt get12Volt() { 
+return new Volt(12); 
+} 
+public Volt get120Volt() { 
+return getVolt(); 
+} 
+} 
+public class Main { 
+public static void main(String[] args) { 
+SocketAdapter adapter = new SocketAdapter(); 
+Volt v3 = adapter.get3Volt(); 
+Volt v12 = adapter.get12Volt(); 
+Volt v120 = adapter.get120Volt(); 
+System.out.println("3 Volts = " + v3.getVolts() + "V"); 
+System.out.println("12 Volts = " + v12.getVolts() + "V"); 
+System.out.println("120 Volts = " + v120.getVolts() + "V"); 
+} 
+}
+
+Q.2
+
+const int trigPin = 9; 
+const int echoPin = 10; 
+const int ledPin = 13; 
+long duration; 
+int distance; 
+void setup() { 
+ pinMode(trigPin, OUTPUT); 
+ pinMode(echoPin, INPUT); 
+ pinMode(ledPin, OUTPUT); 
+ Serial.begin(9600); 
+} 
+void loop() { 
+ digitalWrite(trigPin, LOW); 
+ delayMicroseconds(2); 
+ digitalWrite(trigPin, HIGH); 
+ delayMicroseconds(10); 
+ digitalWrite(trigPin, LOW); 
+ duration = pulseIn(echoPin, HIGH); 
+ distance = duration * 0.034 / 2; 
+ Serial.print("Distance: "); 
+ Serial.print(distance); 
+ Serial.println(" cm"); 
+ if (distance > 0 && distance < 20) { 
+ digitalWrite(ledPin, HIGH); 
+ delay(150); 
+ digitalWrite(ledPin, LOW); 
+ delay(150); 
+ } else { 
+ digitalWrite(ledPin, LOW); 
+ delay(300); 
+ } 
+} 

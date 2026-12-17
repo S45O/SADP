@@ -1,0 +1,65 @@
+Q 1)
+class Singleton {
+private static Singleton instance;
+private Singleton() {
+System.out.println("Singleton Instance Created");
+}
+public static synchronized Singleton getInstance() {
+if (instance == null) {
+instance = new Singleton();
+}
+return instance;
+}
+}
+class MyThread extends Thread {
+public void run() {
+Singleton obj = Singleton.getInstance();
+System.out.println(
+Thread.currentThread().getName() +
+" : " + obj.hashCode());
+}
+}
+public class SingletonDemo {
+public static void main(String[] args) {
+MyThread t1 = new MyThread();
+MyThread t2 = new MyThread();
+MyThread t3 = new MyThread();
+t1.start();
+t2.start();
+t3.start();
+}
+}
+
+
+Q 2)
+const int trigPin = 9;
+const int echoPin = 10;
+const int ledPin = 13;
+long duration;
+int distance;
+void setup() {
+pinMode(trigPin, OUTPUT);
+pinMode(echoPin, INPUT);
+pinMode(ledPin, OUTPUT);
+Serial.begin(9600);
+}
+void loop() {
+digitalWrite(trigPin, LOW);
+delayMicroseconds(2);
+digitalWrite(trigPin, HIGH);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+duration = pulseIn(echoPin, HIGH);
+distance = duration * 0.034 / 2;
+Serial.print("Distance: ");
+Serial.print(distance);
+Serial.println(" cm");
+if (distance > 0 && distance < 20) {
+digitalWrite(ledPin, HIGH);
+delay(150);
+digitalWrite(ledPin, LOW);
+delay(150);
+} else {
+digitalWrite(ledPin, LOW);
+delay(300);
+}

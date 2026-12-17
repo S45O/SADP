@@ -1,0 +1,70 @@
+Q 1)
+interface Car {
+void assemble();
+}
+class BasicCar implements Car {
+public void assemble() {
+System.out.println("Basic Car is assembled.");
+}
+}
+class CarDecorator implements Car {
+protected Car car;
+CarDecorator(Car car) {
+this.car = car;
+}
+public void assemble() {
+car.assemble();
+}
+}
+class SportsCar extends CarDecorator {
+SportsCar(Car car) {
+super(car);
+}
+public void assemble() {
+super.assemble();
+System.out.println("Adding Sports Car features.");
+}
+}
+class LuxuryCar extends CarDecorator {
+LuxuryCar(Car car) {
+super(car);
+}
+public void assemble() {
+super.assemble();
+System.out.println("Adding Luxury Car features.");
+}
+}
+public class Main {
+public static void main(String[] args) {
+Car basicCar = new BasicCar();
+System.out.println("Basic Car:");
+basicCar.assemble();
+System.out.println("\nSports Car:");
+Car sportsCar = new SportsCar(new BasicCar());
+sportsCar.assemble();
+System.out.println("\nLuxury Car:");
+Car luxuryCar = new LuxuryCar(new BasicCar());
+luxuryCar.assemble();
+}
+}
+
+
+Q 2)
+#include<SoftwareSerial.h>
+SoftwareSerial esp8266(2,3);
+void setup() {
+Serial.begin(9600);
+esp8266.begin(115200);
+Serial.println("Wifi Network Scanner");
+delay(2000);
+esp8266.println("AT");
+delay(1000);
+Serial.println("Scanning Available networks");
+esp8266.println("AT+CWLAP");
+delay(1000);
+}
+void loop() {
+if(esp8266.available()){
+Serial.write(esp8266.read());
+}
+}
